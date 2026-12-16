@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tenderguard-desktop"
+version = "0.1.0"
+description = "Offline desktop GUI for TenderGuard-CN: check Chinese tender/bid documents locally, no uploads"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["tenderguard-cn>=0.4.0"]
+keywords = ["tender", "bid", "compliance", "offline", "gui", "tkinter"]
+
+[project.optional-dependencies]
+docx = ["tenderguard-cn[docx]>=0.4.0"]
+pdf = ["tenderguard-cn[pdf]>=0.4.0"]
+xlsx = ["tenderguard-cn[xlsx]>=0.4.0"]
+all = ["tenderguard-cn[all]>=0.4.0"]
+
+[project.scripts]
+tenderguard-desktop = "tenderguard_desktop.app:main"
+
+[project.urls]
+Engine = "https://github.com/arcstanx-dot/tenderguard-cn"
+
+[tool.setuptools.packages.find]
+where = ["src"]

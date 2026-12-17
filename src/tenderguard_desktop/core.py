@@ -34,7 +34,7 @@ class FindingRow:
 
 @dataclass
 class CheckOutcome:
-    mode: str
+    mode: str  # "compare" | "single" | "demo"
     summary_text: str
     rows: list[FindingRow] = field(default_factory=list)
     raw: dict = field(default_factory=dict)
@@ -72,23 +72,23 @@ def _rows(result: dict) -> list[FindingRow]:
 
 
 def _summary_text(result: dict, mode: str) -> str:
-        s = result.get("summary", {})
-        parts = [
+    s = result.get("summary", {})
+    parts = [
         f"高危 {s.get('high', 0)}",
         f"提醒 {s.get('warning', 0)}",
         f"关注 {s.get('notice', 0)}",
     ]
-        if mode == "compare":
-            parts += [
+    if mode == "compare":
+        parts += [
             f"一致 {s.get('consistent', 0)}",
             f"不一致 {s.get('inconsistent', 0)}",
             f"未检出 {s.get('not_extracted', 0)}",
             f"未检查 {s.get('not_checked', 0)}",
-            ]
-        coverage = s.get("coverage_status") or result.get("coverage_status")
-        if coverage and coverage != "complete":
-            parts.append(f"覆盖状态：{coverage}（未检出≠缺失，请人工复核）")
-        return " · ".join(parts)
+        ]
+    coverage = s.get("coverage_status") or result.get("coverage_status")
+    if coverage and coverage != "complete":
+        parts.append(f"覆盖状态：{coverage}（未检出≠缺失，请人工复核）")
+    return " · ".join(parts)
 
 
 def run_compare(tender_path: str | Path, bid_path: str | Path,
@@ -131,4 +131,3 @@ def export_html(outcome: CheckOutcome, dest: str | Path) -> Path:
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(render_html(outcome.raw), encoding="utf-8")
     return p
-            

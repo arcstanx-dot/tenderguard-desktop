@@ -39,18 +39,18 @@ class App(tk.Tk):
         ttk.Button(bar, text="导出 HTML 报告", command=self._export).pack(side="left", padx=4)
         ttk.Label(self, textvariable=self.status_var, wraplength=880).grid(
             row=3, column=0, columnspan=3, sticky="w", padx=10)
-            cols = ("severity", "rule", "title", "detail")
-            self.tree = ttk.Treeview(self, columns=cols, show="headings")
-                for col, text, width in [("severity", "级别", 70), ("rule", "规则", 90),
-                                              ("title", "问题", 240), ("detail", "详情", 480)]:
-                                          self.tree.heading(col, text=text)
-                                              self.tree.column(col, width=width, anchor="w")
-                                          self.tree.grid(row=4, column=0, columnspan=3, sticky="nsew", padx=10, pady=8)
-                                          self.rowconfigure(4, weight=1)
-                                          self.columnconfigure(1, weight=1)
-                                          self.tree.bind("<<TreeviewSelect>>", self._show_detail)
-                                          self.detail = tk.Text(self, height=5, wrap="word")
-                                          self.detail.grid(row=5, column=0, columnspan=3, sticky="ew", padx=10, pady=(0, 10))
+        cols = ("severity", "rule", "title", "detail")
+        self.tree = ttk.Treeview(self, columns=cols, show="headings")
+        for col, text, width in [("severity", "级别", 70), ("rule", "规则", 90),
+                                 ("title", "问题", 240), ("detail", "详情", 480)]:
+            self.tree.heading(col, text=text)
+            self.tree.column(col, width=width, anchor="w")
+        self.tree.grid(row=4, column=0, columnspan=3, sticky="nsew", padx=10, pady=8)
+        self.rowconfigure(4, weight=1)
+        self.columnconfigure(1, weight=1)
+        self.tree.bind("<<TreeviewSelect>>", self._show_detail)
+        self.detail = tk.Text(self, height=5, wrap="word")
+        self.detail.grid(row=5, column=0, columnspan=3, sticky="ew", padx=10, pady=(0, 10))
 
     def _file_row(self, row: int, label: str, var: tk.StringVar) -> None:
         ttk.Label(self, text=label).grid(row=row, column=0, sticky="w", padx=10, pady=6)
@@ -66,7 +66,7 @@ class App(tk.Tk):
     def _run(self, fn) -> None:
         try:
             self.outcome = fn()
-            except DesktopError as exc:
+        except DesktopError as exc:
             messagebox.showwarning("TenderGuard", str(exc))
             return
         self.status_var.set(
@@ -115,6 +115,8 @@ def main() -> int:
     try:
         App().mainloop()
     except tk.TclError as exc:
+        # Headless / no-display environment: say so plainly instead of
+        # dumping a Tk traceback on the user.
         print(f"无法打开图形界面（{exc}）。请在有桌面显示的环境运行；"
               "无显示环境可用 tenderguard 命令行版。", file=sys.stderr)
         return 2
@@ -123,4 +125,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-    

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "TenderGuard Desktop"
+abstract: "Offline desktop GUI for TenderGuard-CN tender/bid consistency checks."
+type: software
+authors:
+  - name: "arcstanx-dot"
+repository-code: "https://github.com/arcstanx-dot/tenderguard-desktop"
+url: "https://github.com/arcstanx-dot/tenderguard-desktop"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-17"
+keywords:
+  - "tender"
+  - "bid"
+  - "compliance"
+  - "offline"
+  - "gui"
+  - "tkinter"

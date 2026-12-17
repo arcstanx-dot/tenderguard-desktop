@@ -1,0 +1,28 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "TenderGuard Desktop",
+  "description": "Offline desktop GUI for TenderGuard-CN tender/bid consistency checks.",
+  "version": "0.1.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/arcstanx-dot/tenderguard-desktop",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python >= 3.10",
+  "author": {
+    "@type": "Person",
+    "name": "arcstanx-dot"
+  },
+  "maintainer": {
+    "@type": "Person",
+    "name": "arcstanx-dot"
+  },
+  "keywords": [
+    "tender",
+    "bid",
+    "compliance",
+    "offline",
+    "gui",
+    "tkinter"
+  ],
+  "dateModified": "2026-12-17"
+}

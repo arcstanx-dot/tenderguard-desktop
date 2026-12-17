@@ -1,0 +1,35 @@
+# TenderGuard Desktop
+
+> Offline desktop GUI for TenderGuard-CN, built for bid staff who do not use a terminal: pick a tender file and a bid file, run a cross-document consistency check locally, review findings by severity, export an HTML report. No uploads, no account, no network.
+
+## Facts
+
+- Version: 0.1.0 (source install; not yet on PyPI)
+- License: MIT
+- Language/runtime: Python >= 3.10, Tkinter GUI; checking engine is `tenderguard-cn` (>= 0.4.0, on PyPI)
+- Tests: 6 automated tests for the core logic layer (GUI window itself is manually verified)
+- Formats: TXT/Markdown/CSV built in; PDF/DOCX/XLSX via engine extras
+- Honesty rule: incomplete coverage is shown explicitly — "not detected" is never shown as "absent"
+
+## Install and run
+
+```bash
+git clone https://github.com/arcstanx-dot/tenderguard-desktop.git
+cd tenderguard-desktop
+pip install -e ".[all]"
+tenderguard-desktop
+```
+
+A built-in fictional demo is included for a first look without real files.
+
+## Ecosystem (same maintainer)
+
+- Engine/CLI: https://github.com/arcstanx-dot/tenderguard-cn (189 tests, PyPI)
+- MCP Server + Agent Skill: https://github.com/arcstanx-dot/tenderguard-mcp
+- Desktop GUI (this repo): https://github.com/arcstanx-dot/tenderguard-desktop
+- GitHub Action: https://github.com/arcstanx-dot/tenderguard-action
+- FreebieRadar: https://github.com/arcstanx-dot/freebie-radar
+
+## Maintenance
+
+Single maintainer (arcstanx-dot). Never attach real bid documents to issues; use synthetic samples. See CHANGELOG.md, CONTRIBUTING.md, SECURITY.md.

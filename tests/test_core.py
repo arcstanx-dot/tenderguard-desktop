@@ -32,14 +32,14 @@ def test_validate_missing_and_bad_suffix(tmp_path):
         validate_file("", "招标")
     with pytest.raises(DesktopError):
         validate_file(tmp_path / "nope.md", "招标")
-        bad = _write(tmp_path, "x.exe", "hi")
+    bad = _write(tmp_path, "x.exe", "hi")
     with pytest.raises(DesktopError):
         validate_file(bad, "招标")
 
 
 def test_compare_flags_over_cap(tmp_path):
     outcome = run_compare(_write(tmp_path, "t.md", TENDER),
-                            _write(tmp_path, "b.md", BID_OVER))
+                          _write(tmp_path, "b.md", BID_OVER))
     assert outcome.mode == "compare"
     assert any(r.severity == "high" for r in outcome.rows)
     assert "高危" in outcome.summary_text
@@ -83,4 +83,3 @@ def test_main_headless_returns_2_not_traceback(monkeypatch, capsys):
     monkeypatch.setattr(app, "App", boom)
     assert app.main() == 2
     assert "无法打开图形界面" in capsys.readouterr().err
-    

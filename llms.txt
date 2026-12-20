@@ -6,8 +6,8 @@
 
 - Version: 0.1.0 (source install; not yet on PyPI)
 - License: MIT
-- Language/runtime: Python >= 3.10, Tkinter GUI; checking engine is `tenderguard-cn` (>= 0.4.0, on PyPI)
-- Tests: 6 automated tests for the core logic layer (GUI window itself is manually verified)
+- Language/runtime: Python >= 3.10 with Tkinter (Linux needs the system python3-tk package), Tkinter GUI; checking engine is `tenderguard-cn` (>= 0.4.0, on PyPI)
+- Tests: 18 automated tests for the core logic layer (GUI smoke-verified under an Xvfb virtual display; not yet verified on a real Windows desktop)
 - Formats: TXT/Markdown/CSV built in; PDF/DOCX/XLSX via engine extras
 - Honesty rule: incomplete coverage is shown explicitly — "not detected" is never shown as "absent"
 
@@ -24,7 +24,7 @@ A built-in fictional demo is included for a first look without real files.
 
 ## Ecosystem (same maintainer)
 
-- Engine/CLI: https://github.com/arcstanx-dot/tenderguard-cn (189 tests, PyPI)
+- Engine/CLI: https://github.com/arcstanx-dot/tenderguard-cn (207 tests, PyPI)
 - MCP Server + Agent Skill: https://github.com/arcstanx-dot/tenderguard-mcp
 - Desktop GUI (this repo): https://github.com/arcstanx-dot/tenderguard-desktop
 - GitHub Action: https://github.com/arcstanx-dot/tenderguard-action

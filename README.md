@@ -3,21 +3,21 @@
 [![CI](https://github.com/arcstanx-dot/tenderguard-desktop/actions/workflows/ci.yml/badge.svg)](https://github.com/arcstanx-dot/tenderguard-desktop/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0D9488.svg)](LICENSE)
 
-离线桌面版标书检查：给不写代码的标书从业者用的图形界面。选招标文件、选投标文件、一键对照检查、看风险列表、导出 HTML 报告。**文件不上传、不联网**，检查引擎是 [TenderGuard-CN](https://github.com/arcstanx-dot/tenderguard-cn)（`pip install tenderguard-cn`）。
+离线桌面版标书检查：给不写代码的标书从业者用的图形界面。选招标文件、选投标文件、一键对照检查、看风险列表、导出 HTML 报告或 CSV 问题清单。**文件不上传、不联网**，检查引擎是 [TenderGuard-CN](https://github.com/arcstanx-dot/tenderguard-cn)（`pip install tenderguard-cn`）。
 
-> An offline desktop GUI for the TenderGuard-CN engine. Pick a tender file and a bid file, run a cross-document consistency check locally, review findings by severity, and export an HTML report. No uploads, no account, no network.
+> An offline desktop GUI for the TenderGuard-CN engine. Pick a tender file and a bid file, run a cross-document consistency check locally, review findings by severity, and export an HTML report or a CSV findings checklist. No uploads, no account, no network.
 
 ![TenderGuard Desktop 内置演示：4 条高危发现与详情](assets/demo.png)
 
-*真实截图：内置虚构样例演示（超限价 / 大小写金额 / 工期超期 / 占位符），引擎 tenderguard-cn 0.4.2 本地离线运行。*
+*真实截图（Xvfb 虚拟显示）：内置虚构样例演示（超限价 / 大小写金额 / 工期超期 / 占位符），引擎 tenderguard-cn 0.4.3 本地离线运行。*
 
 ## 项目事实 / At a glance
 
 | | |
 | --- | --- |
-| 版本 Version | 0.1.0（源码安装，未上 PyPI） |
-| 引擎 Engine | [TenderGuard-CN](https://github.com/arcstanx-dot/tenderguard-cn) ≥0.4.0（PyPI，207 测试） |
-| 测试 Tests | 核心逻辑 18 个自动化测试；GUI 经 Xvfb 虚拟显示冒烟验证，未做 Windows 真机验证 |
+| 版本 Version | 0.2.0（源码安装，未上 PyPI） |
+| 引擎 Engine | [TenderGuard-CN](https://github.com/arcstanx-dot/tenderguard-cn) ≥0.4.0（CSV 清单导出需 ≥0.4.3，213 测试） |
+| 测试 Tests | 核心逻辑 22 个自动化测试；GUI 经 Xvfb 虚拟显示冒烟验证，未做 Windows 真机验证 |
 | 隐私 Privacy | 全离线，不上传、不联网、无账号 |
 | 机器可读摘要 | [`llms.txt`](llms.txt) · [`codemeta.json`](codemeta.json) · [`CITATION.cff`](CITATION.cff) |
 
@@ -31,7 +31,7 @@ TenderGuard-CN 是命令行工具，标书从业者大多不用终端。这个�
 - 单文件检查
 - 内置虚构演示，一键看效果
 - 结果按高危/提醒/关注分级，点选看详情与修改建议
-- 导出本地 HTML 报告
+- 导出本地 HTML 报告；导出 CSV 问题清单（一行一条发现，Excel 分工整改；需引擎 ≥0.4.3，旧引擎会明示）
 - 支持 TXT / Markdown / CSV；PDF / DOCX / XLSX 需装对应 extras
 - 显示引擎版本；覆盖不完整会明示「未检出≠缺失」
 
@@ -67,6 +67,12 @@ pyinstaller --windowed --name TenderGuardDesktop --paths src launcher.py
 pip install -e ".[all,dev]"
 python -m pytest tests -q
 ```
+
+## 贡献 / Contributing
+
+欢迎 issue 与 PR，先读 [CONTRIBUTING.md](CONTRIBUTING.md)：不附真实标书文件（用虚构/脱敏样本）、规则 bug 归引擎仓 [tenderguard-cn](https://github.com/arcstanx-dot/tenderguard-cn)、逻辑改动带回归测试、界面改动带截图。本仓暂无外部贡献者——第一个合并 PR 的人会写进这里的贡献者墙，不编造、不刷量。
+
+Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). No external contributors yet; the first merged PR gets named here.
 
 ## License
 

@@ -19,7 +19,7 @@ Thanks for helping improve TenderGuard Desktop.
 ```bash
 git clone https://github.com/arcstanx-dot/tenderguard-desktop.git
 cd tenderguard-desktop
-pip install -e ".[all]"
+pip install -e ".[all,dev]"  # dev extra provides pytest; GUI also needs Tkinter (Linux: sudo apt install python3-tk)
 python -m pytest tests -q
 tenderguard-desktop
 ```
